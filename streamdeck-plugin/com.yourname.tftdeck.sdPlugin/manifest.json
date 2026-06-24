@@ -1,0 +1,237 @@
+{
+  "SDKVersion": 2,
+  "Author": "sin3stra",
+  "Name": "TFTDeck",
+  "Description": "Calibrate fixed screen positions, then move the cursor there and click. Move + click only -- no screen reading, no automation.",
+  "Category": "TFTDeck",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "URL": "https://example.com/tftdeck",
+  "Version": "1.0.0",
+  "CodePath": "com.yourname.tftdeck.exe",
+  "Software": {
+    "MinimumVersion": "6.0"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Calibrate",
+      "UUID": "com.yourname.tftdeck.calibrate",
+      "Icon": "icons/calibrate",
+      "Tooltip": "Press to record the current cursor position for the chosen set + slot.",
+      "PropertyInspectorPath": "pi/calibrate.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "icons/calibrate",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Export Calibration (temp)",
+      "UUID": "com.yourname.tftdeck.exportcal",
+      "Icon": "icons/calibrate",
+      "Tooltip": "TEMPORARY: forces a fresh calibration-export.json write and opens its folder so you can hand it over. Delete this key/action when done.",
+      "PropertyInspectorPath": "",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "icons/calibrate", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Click",
+      "UUID": "com.yourname.tftdeck.click",
+      "Icon": "icons/click",
+      "Tooltip": "Press to move the cursor to the calibrated slot and left-click.",
+      "PropertyInspectorPath": "pi/click.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "icons/click",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Set Selector",
+      "UUID": "com.yourname.tftdeck.setselector",
+      "Icon": "icons/selector",
+      "Tooltip": "Press to make the chosen Coordinate Set the active one.",
+      "PropertyInspectorPath": "pi/selector.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "icons/selector",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Live Shop Slot",
+      "UUID": "com.yourname.tftdeck.liveshop",
+      "Icon": "icons/liveshop",
+      "Tooltip": "Mirrors a live shop slot (1-5): shows the current champion art, or blank when empty/sold/hidden. Read-only.",
+      "PropertyInspectorPath": "pi/live-shop.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "icons/liveshop",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Live Bench Slot",
+      "UUID": "com.yourname.tftdeck.livebench",
+      "Icon": "icons/livebench",
+      "Tooltip": "Mirrors a live bench slot (1-9): shows the current champion art, or blank when empty. Read-only.",
+      "PropertyInspectorPath": "pi/live-bench.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "icons/livebench",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Live Stat",
+      "UUID": "com.yourname.tftdeck.livestat",
+      "Icon": "icons/livestat",
+      "Tooltip": "Shows a live value as big text: gold, level, or stage. Gold/level/stage only -- no augments.",
+      "PropertyInspectorPath": "pi/live-stat.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "icons/livestat",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "Name": "Buy XP",
+      "UUID": "com.yourname.tftdeck.buyxp",
+      "Icon": "icons/buyxp",
+      "Tooltip": "Sends the in-game Buy XP hotkey (default F). Change the key in settings if you rebound it. Game must have focus.",
+      "PropertyInspectorPath": "pi/hotkey.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/buyxp", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Reroll Shop",
+      "UUID": "com.yourname.tftdeck.reroll",
+      "Icon": "icons/reroll",
+      "Tooltip": "Sends the in-game Reroll hotkey (default D). Change the key in settings if you rebound it. Game must have focus.",
+      "PropertyInspectorPath": "pi/hotkey.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/reroll", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Lock Shop",
+      "UUID": "com.yourname.tftdeck.lockshop",
+      "Icon": "icons/lockshop",
+      "Tooltip": "Click the calibrated 'Lock' position. Calibrate it first with the Calibrate action.",
+      "PropertyInspectorPath": "pi/macro.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/lockshop", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Sell",
+      "UUID": "com.yourname.tftdeck.sell",
+      "Icon": "icons/sell",
+      "Tooltip": "Sends the in-game Sell hotkey (default E - sells the unit under the cursor). Change the key in settings if rebound.",
+      "PropertyInspectorPath": "pi/hotkey.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/sell", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Deploy",
+      "UUID": "com.yourname.tftdeck.deploy",
+      "Icon": "icons/deploy",
+      "Tooltip": "Sends the in-game Deploy hotkey (default W - moves the unit under the cursor board<->bench). Change the key in settings if rebound.",
+      "PropertyInspectorPath": "pi/hotkey.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/deploy", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Open Team Planner",
+      "UUID": "com.yourname.tftdeck.teamplanner",
+      "Icon": "icons/teamplanner",
+      "Tooltip": "Click the calibrated 'Team Planner' position. Calibrate it first with the Calibrate action.",
+      "PropertyInspectorPath": "pi/macro.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/teamplanner", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Deploy Hex",
+      "UUID": "com.yourname.tftdeck.deployhex",
+      "Icon": "icons/deployhex",
+      "Tooltip": "A board position (Tank/Carry x col). Tap to move the picked-up bench unit here. Calibrate it as 'Tank N'/'Carry N'.",
+      "PropertyInspectorPath": "pi/deploy-hex.html",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "icons/deployhex", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Deploy Selected",
+      "UUID": "com.yourname.tftdeck.deployselected",
+      "Icon": "icons/deployselected",
+      "Tooltip": "Shows the champion currently picked up for deployment (or a prompt). Display only.",
+      "PropertyInspectorPath": "",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "icons/deployselected", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Deploy Cancel",
+      "UUID": "com.yourname.tftdeck.deploycancel",
+      "Icon": "icons/deploycancel",
+      "Tooltip": "Clears the current deploy selection.",
+      "PropertyInspectorPath": "",
+      "Controllers": [ "Keypad" ],
+      "SupportedInMultiActions": true,
+      "States": [ { "Image": "icons/deploycancel", "TitleAlignment": "bottom", "FontSize": "10" } ]
+    },
+    {
+      "Name": "Scout Dial",
+      "UUID": "com.yourname.tftdeck.scoutdial",
+      "Icon": "icons/calibrate",
+      "Tooltip": "Stream Deck+ dial only. Rotate to scout the next/previous opponent (TFT's own 'Scout Player clockwise/counterclockwise'); press to center the camera back on your own board.",
+      "PropertyInspectorPath": "pi/scout-dial.html",
+      "Controllers": [ "Encoder" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "icons/calibrate" } ],
+      "Encoder": {
+        "layout": "$X1",
+        "Icon": "icons/calibrate",
+        "TriggerDescription": {
+          "Rotate": "Scout next / previous opponent",
+          "Push": "Center camera on my board"
+        }
+      }
+    }
+  ]
+}

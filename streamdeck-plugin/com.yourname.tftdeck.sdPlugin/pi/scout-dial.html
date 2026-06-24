@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Scout Dial</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px;
+           color: #d8d8d8; background: #2d2d2d; margin: 0; padding: 8px; }
+    .item { display: flex; align-items: center; margin-bottom: 8px; }
+    .label { width: 130px; text-align: right; padding-right: 8px; color: #969696; }
+    input { flex: 1; background: #3d3d3d; border: 1px solid #555; color: #fff;
+            padding: 4px 6px; border-radius: 4px; }
+    .hint { color: #888; margin: 6px 0 0 138px; font-size: 11px; }
+    .sep { border-top: 1px solid #444; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="item">
+    <div class="label">Clockwise key</div>
+    <input id="cwKey" maxlength="1" placeholder="default I (Scout Player clockwise)" />
+  </div>
+  <div class="item">
+    <div class="label">Counter-clockwise key</div>
+    <input id="ccwKey" maxlength="1" placeholder="default 3 (Scout Player counterclockwise)" />
+  </div>
+  <div class="hint">These match TFT's own Settings &gt; Hotkeys &gt; "Scout Player
+    (clockwise/counterclockwise)". If you rebound them in TFT, type your keys here.</div>
+
+  <div class="sep"></div>
+
+  <div class="item">
+    <div class="label">Press key</div>
+    <input id="pressKey" maxlength="1" placeholder="default 2 (Center camera on Tactician)" />
+  </div>
+  <div class="hint">Pushing the dial down sends this key -- TFT's "Center camera on
+    Tactician" snaps the view back to your own board. The <b>game must have focus</b>
+    when you turn or press. Stream Deck+ only.</div>
+
+  <script>window.LIVE_PI = { fields: ["cwKey", "ccwKey", "pressKey"] };</script>
+  <script src="live-common.js"></script>
+</body>
+</html>

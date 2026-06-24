@@ -1,0 +1,25 @@
+# Build output (regenerate via streamdeck-plugin/build.bat)
+**/bin/
+**/obj/
+*.dll
+*.exe
+*.pdb
+**/com.yourname.tftdeck.sdPlugin/*.deps.json
+**/com.yourname.tftdeck.sdPlugin/*.runtimeconfig.json
+
+# Packed plugin distributables (regenerate via build.bat / pack-plugin.ps1)
+*.streamDeckPlugin
+*.opk
+
+# Stale/legacy build output
+streamdeck-plugin/old/
+
+# Local calibration/runtime data (lives in %APPDATA%\TFTDeck, never in the repo)
+calibration-export.json
+import.json
+reset.flag
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.user

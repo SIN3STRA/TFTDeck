@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Calibrate</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px;
+           color: #d8d8d8; background: #2d2d2d; margin: 0; padding: 8px; }
+    .item { display: flex; align-items: center; margin-bottom: 8px; }
+    .label { width: 110px; text-align: right; padding-right: 8px; color: #969696; }
+    input { flex: 1; background: #3d3d3d; border: 1px solid #555; color: #fff;
+            padding: 4px 6px; border-radius: 4px; }
+    .hint { color: #888; margin: 6px 0 0 118px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="item">
+    <div class="label">Coordinate Set</div>
+    <input id="coordSet" list="coordSet-list" placeholder="(active) or e.g. 1080p" />
+    <datalist id="coordSet-list"></datalist>
+  </div>
+  <div class="item">
+    <div class="label">Slot Name</div>
+    <input id="slotName" list="slotName-list" placeholder="e.g. Shop 1" />
+    <datalist id="slotName-list"></datalist>
+  </div>
+  <div class="hint">Hover the real screen spot, then press this key to record X,Y.
+    Leave the set as <b>(active)</b> to write into whichever set the Set Selector picked.</div>
+
+  <script>
+    window.PI_CONFIG = { fields: ["coordSet", "slotName"], includeActiveOption: true };
+  </script>
+  <script src="common.js"></script>
+</body>
+</html>

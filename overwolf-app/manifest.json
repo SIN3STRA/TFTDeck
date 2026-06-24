@@ -1,0 +1,59 @@
+{
+  "manifest_version": 1,
+  "type": "WebApp",
+  "meta": {
+    "name": "TFTDeck Bridge",
+    "version": "0.2.0",
+    "minimum-overwolf-version": "0.200.0",
+    "author": "sin3stra",
+    "icon": "icons/tftdeck_icon.png",
+    "icon_gray": "icons/tftdeck_icon_gray.png",
+    "description": "Mirrors live TFT shop/bench champions and gold/stage from Overwolf's Game Events Provider to a local Stream Deck bridge. Read-only mirror. NO augments. No OCR, no memory reading."
+  },
+
+  "permissions": [ "GameInfo" ],
+
+  "data": {
+    "start_window": "background",
+
+    "windows": {
+      "background": {
+        "file": "windows/background.html",
+        "is_background_page": true,
+        "transparent": true,
+        "show_in_taskbar": false,
+        "grab_keyboard_focus": false
+      },
+
+      "ingame": {
+        "file": "windows/ingame.html",
+        "desktop_only": false,
+        "transparent": false,
+        "resizable": true,
+        "show_in_taskbar": true,
+        "clickthrough": false,
+        "focus_game_takeover": "ReleaseOnHidden",
+        "size": { "width": 520, "height": 640 },
+        "min_size": { "width": 420, "height": 420 }
+      }
+    },
+
+    "//game_targeting_comment": "TFT must be declared as 21570 (per Overwolf's TFT GEP docs): although TFT/TFT-PBE/LoL share the same base client, the app-facing TFT game id is 21570 (215701 = TFT-PBE). 5426 is the League id and is kept as a fallback. We still confirm TFT at runtime via match_info.game_mode == 'tft'.",
+
+    "game_targeting": {
+      "type": "dedicated",
+      "game_ids": [ 21570, 215701, 5426 ]
+    },
+
+    "game_events": [ 21570, 215701, 5426 ],
+
+    "launch_events": [
+      {
+        "event": "GameLaunch",
+        "tracked": true,
+        "event_data": { "game_ids": [ 21570, 215701, 5426 ] },
+        "start_minimized": false
+      }
+    ]
+  }
+}

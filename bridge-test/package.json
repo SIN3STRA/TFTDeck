@@ -1,0 +1,13 @@
+{
+  "name": "tftdeck-bridge-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only test clients for the TFTDeck bridge (Phase 2). Connects to the Stream Deck plugin's WebSocket server on 127.0.0.1.",
+  "scripts": {
+    "watch": "node test-client.js",
+    "mock": "node mock-overwolf.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

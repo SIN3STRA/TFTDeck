@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Live Shop Slot</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px;
+           color: #d8d8d8; background: #2d2d2d; margin: 0; padding: 8px; }
+    .item { display: flex; align-items: center; margin-bottom: 8px; }
+    .label { width: 110px; text-align: right; padding-right: 8px; color: #969696; }
+    select, input { flex: 1; background: #3d3d3d; border: 1px solid #555; color: #fff;
+             padding: 4px 6px; border-radius: 4px; }
+    input[type=checkbox] { flex: 0; }
+    .hint { color: #888; margin: 6px 0 8px 118px; font-size: 11px; }
+    .sep { border-top: 1px solid #444; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="item">
+    <div class="label">Shop Slot</div>
+    <select id="slot">
+      <option value="1">Slot 1</option>
+      <option value="2">Slot 2</option>
+      <option value="3">Slot 3</option>
+      <option value="4">Slot 4</option>
+      <option value="5">Slot 5</option>
+    </select>
+  </div>
+  <div class="hint">Mirrors the live champion in this shop slot. Blank when the slot
+    is empty, sold, or the shop is hidden.</div>
+
+  <div class="sep"></div>
+
+  <div class="item">
+    <div class="label">Buy on press</div>
+    <input id="buyOnPress" type="checkbox" checked />
+  </div>
+  <div class="item">
+    <div class="label">Coordinate Set</div>
+    <input id="coordSet" list="coordSet-list" placeholder="(active) or e.g. 1080p" />
+    <datalist id="coordSet-list"></datalist>
+  </div>
+  <div class="item">
+    <div class="label">Click Delay (ms)</div>
+    <input id="clickDelayMs" type="number" min="0" placeholder="30" />
+  </div>
+  <div class="hint">When enabled, pressing this key moves the cursor to the
+    calibrated <b>Shop&nbsp;N</b> slot and left-clicks once — same calibration as the
+    Click action. Leave the set as <b>(active)</b> to follow the Set Selector.</div>
+
+  <script>window.LIVE_PI = { fields: ["slot", "buyOnPress", "coordSet", "clickDelayMs"] };</script>
+  <script src="live-common.js"></script>
+</body>
+</html>

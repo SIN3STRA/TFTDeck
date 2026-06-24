@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>TftDeck</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reuse the real plugin P/Invoke code unchanged -->
+    <Compile Include="..\src\Native.cs" />
+  </ItemGroup>
+</Project>

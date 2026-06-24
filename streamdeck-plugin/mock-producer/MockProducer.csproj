@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>TftDeck.MockProducer</RootNamespace>
+  </PropertyGroup>
+  <!-- No external packages: uses .NET's built-in ClientWebSocket. Run with:
+       dotnet run     (from this folder, with the Stream Deck plugin running) -->
+</Project>

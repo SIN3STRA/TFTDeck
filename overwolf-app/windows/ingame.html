@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>TFTDeck</title>
+  <link rel="stylesheet" href="../css/ingame.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <img class="logo" src="../icons/logo.png" alt="TFTDeck" />
+      <span class="tag">mirror</span>
+    </div>
+    <div id="bridge" class="status">bridge: …</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="k">Gold</div><div id="gold" class="v">–</div></div>
+    <div class="stat"><div class="k">Level</div><div id="level" class="v">–</div></div>
+    <div class="stat"><div class="k">Stage</div><div id="stage" class="v">–</div></div>
+    <div class="stat"><div class="k">Shop</div><div id="shopvis" class="v">–</div></div>
+  </section>
+
+  <h2>Shop</h2>
+  <ol id="shop" class="grid five"></ol>
+
+  <h2>Bench <small>(sparse — only filled slots shown)</small></h2>
+  <ul id="bench" class="grid"></ul>
+
+  <h2>Log</h2>
+  <pre id="log" class="log"></pre>
+
+  <footer class="foot">
+    Read-only mirror of Overwolf GEP. No augments. No advice. No automation.
+  </footer>
+
+  <script src="../js/ingame.js"></script>
+</body>
+</html>
