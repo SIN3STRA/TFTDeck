@@ -151,11 +151,27 @@ namespace TftDeck
         // SCAN codes (especially under Riot Vanguard). KEYEVENTF_SCANCODE + the real scan
         // code from MapVirtualKey is what the game actually registers.
 
+        // MapVirtualKey doesn't just fail (return 0) for some OEM-range virtual keys on
+        // this keyboard layout -- confirmed by logging that it actively resolves VK_OEM_3
+        // (backtick) to 0x28, which is the APOSTROPHE key's scan code, not backtick's
+        // (0x29). So it can silently send the WRONG key rather than no key. These OEM
+        // keys are always sent by their known-correct PS/2 Set 1 scan code directly,
+        // bypassing the OS translation entirely rather than trusting it.
+        private const byte VK_OEM_3_SCAN = 0x29; // ` ~
+        private const byte VK_OEM_4_SCAN = 0x1A; // [ {
+        private const byte VK_OEM_6_SCAN = 0x1B; // ] }
+
         /// <summary>Press and release a single virtual-key by scan code (0 = no-op).</summary>
         public static void SendKey(byte vk)
         {
             if (vk == 0) return;
-            ushort scan = (ushort)MapVirtualKey(vk, MAPVK_VK_TO_VSC);
+            ushort scan;
+            if (vk == VK_OEM_3) scan = VK_OEM_3_SCAN;
+            else if (vk == VK_OEM_4) scan = VK_OEM_4_SCAN;
+            else if (vk == VK_OEM_6) scan = VK_OEM_6_SCAN;
+            else scan = (ushort)MapVirtualKey(vk, MAPVK_VK_TO_VSC);
+            BarRaider.SdTools.Logger.Instance.LogMessage(BarRaider.SdTools.TracingLevel.DEBUG,
+                $"[Native] SendKey vk={vk} (0x{vk:X2}) -> scan=0x{scan:X2}{(scan == 0 ? " -- ZERO, no-op'd!" : "")}");
             if (scan == 0) return;
 
             var inputs = new INPUT[2];
@@ -171,10 +187,34 @@ namespace TftDeck
         /// virtual-key code. Returns 0 for anything we don't support (the caller then
         /// does nothing). Letters and digits cover the TFT default binds.
         /// </summary>
+        private const byte VK_TAB = 0x09;
+        private const byte VK_SPACE = 0x20;
+        private const byte VK_OEM_3 = 0xC0;  // ` ~
+        private const byte VK_OEM_4 = 0xDB;  // [ {
+        private const byte VK_OEM_6 = 0xDD;  // ] }
+
+        /// <summary>
+        /// Map a key string to a Windows virtual-key code. Accepts either a single
+        /// character (e.g. "f", "d", "3") or a handful of named keys that can't be typed
+        /// into a 1-character field (e.g. "tab", "space") -- TFT binds some of its hotkeys
+        /// (Toggle Recap, Cycle Recap Tabs) to exactly these. Returns 0 for anything we
+        /// don't support (the caller then does nothing).
+        /// </summary>
         public static byte CharToVk(string key)
         {
             if (string.IsNullOrEmpty(key)) return 0;
-            char c = char.ToUpperInvariant(key.Trim()[0]);
+            string trimmed = key.Trim();
+
+            switch (trimmed.ToUpperInvariant())
+            {
+                case "TAB": return VK_TAB;
+                case "SPACE": case "SPACEBAR": return VK_SPACE;
+                case "`": case "TILDE": case "GRAVE": return VK_OEM_3;
+                case "[": return VK_OEM_4;
+                case "]": return VK_OEM_6;
+            }
+
+            char c = char.ToUpperInvariant(trimmed[0]);
             if (c >= 'A' && c <= 'Z') return (byte)c;          // VK_A..VK_Z == 'A'..'Z'
             if (c >= '0' && c <= '9') return (byte)c;          // VK_0..VK_9 == '0'..'9'
             return 0;

@@ -20,7 +20,10 @@ const SLOTS = [
   "Lock", "Team Planner",
   // Deploy board hexes: Tank = front line, Carry = back line, columns 1-4 (left->right).
   "Tank 1", "Tank 2", "Tank 3", "Tank 4",
-  "Carry 1", "Carry 2", "Carry 3", "Carry 4"
+  "Carry 1", "Carry 2", "Carry 3", "Carry 4",
+  // Row dial endpoints: the 5 columns between Left/Right are interpolated, not calibrated.
+  "Row 1 Left", "Row 1 Right", "Row 2 Left", "Row 2 Right",
+  "Row 3 Left", "Row 3 Right", "Row 4 Left", "Row 4 Right"
 ];
 
 // Suggested coordinate sets (free text is also allowed via the datalist input).

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Recap Dial</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px;
+           color: #d8d8d8; background: #2d2d2d; margin: 0; padding: 8px; }
+    .item { display: flex; align-items: center; margin-bottom: 8px; }
+    .label { width: 130px; text-align: right; padding-right: 8px; color: #969696; }
+    input { flex: 1; background: #3d3d3d; border: 1px solid #555; color: #fff;
+            padding: 4px 6px; border-radius: 4px; }
+    .hint { color: #888; margin: 6px 0 0 138px; font-size: 11px; }
+    .sep { border-top: 1px solid #444; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="item">
+    <div class="label">Cycle tabs key</div>
+    <input id="cycleKey" placeholder="default ` (Cycle Recap Tabs)" />
+  </div>
+  <div class="hint">Either rotation direction sends this -- TFT only has one "cycle"
+    bind, no separate previous.</div>
+
+  <div class="sep"></div>
+
+  <div class="item">
+    <div class="label">Toggle key</div>
+    <input id="toggleKey" placeholder="default Tab (Toggle Recap)" />
+  </div>
+  <div class="hint">Pushing the dial down opens/closes the recap overlay. You can type a
+    single letter/digit, or a named key like <b>Tab</b> or <b>Space</b> if you rebound it
+    in TFT. The <b>game must have focus</b> when you turn or press. Stream Deck+ only.</div>
+
+  <script>window.LIVE_PI = { fields: ["cycleKey", "toggleKey"] };</script>
+  <script src="live-common.js"></script>
+</body>
+</html>

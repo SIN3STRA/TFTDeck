@@ -36,7 +36,10 @@ namespace TftDeck.Actions
 
         public override void DialRotate(DialRotatePayload payload)
         {
-            Native.SendKey(payload.Ticks > 0 ? _cwKey : _ccwKey);
+            // Ticks > 0 is counter-clockwise on this hardware (confirmed by testing --
+            // the opposite of what the SDK docs implied), so this is intentionally
+            // inverted from the "obvious" mapping.
+            Native.SendKey(payload.Ticks > 0 ? _ccwKey : _cwKey);
         }
 
         public override void DialDown(DialPayload payload)

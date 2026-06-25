@@ -218,18 +218,55 @@
     {
       "Name": "Scout Dial",
       "UUID": "com.yourname.tftdeck.scoutdial",
-      "Icon": "icons/calibrate",
+      "Icon": "bg/scout_icon",
       "Tooltip": "Stream Deck+ dial only. Rotate to scout the next/previous opponent (TFT's own 'Scout Player clockwise/counterclockwise'); press to center the camera back on your own board.",
       "PropertyInspectorPath": "pi/scout-dial.html",
       "Controllers": [ "Encoder" ],
       "SupportedInMultiActions": false,
-      "States": [ { "Image": "icons/calibrate" } ],
+      "States": [ { "Image": "bg/scout_icon" } ],
       "Encoder": {
         "layout": "$X1",
-        "Icon": "icons/calibrate",
+        "Icon": "bg/scout_icon",
+        "background": "bg/scout_bg",
         "TriggerDescription": {
           "Rotate": "Scout next / previous opponent",
           "Push": "Center camera on my board"
+        }
+      }
+    },
+    {
+      "Name": "Recap Dial",
+      "UUID": "com.yourname.tftdeck.recapdial",
+      "Icon": "bg/recap_icon",
+      "Tooltip": "Stream Deck+ dial only. Rotate to cycle the combat recap tabs ('Cycle Recap Tabs'); press to open/close the recap overlay ('Toggle Recap'). Touchscreen shows our own best-guess of which tab (Damage Dealt/Taken/Healing) -- no GEP feed confirms it.",
+      "PropertyInspectorPath": "pi/recap-dial.html",
+      "Controllers": [ "Encoder" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "bg/recap_icon" } ],
+      "Encoder": {
+        "layout": "$X1",
+        "Icon": "bg/recap_icon",
+        "TriggerDescription": {
+          "Rotate": "Cycle recap tabs",
+          "Push": "Toggle recap"
+        }
+      }
+    },
+    {
+      "Name": "Row Dial",
+      "UUID": "com.yourname.tftdeck.rowdial",
+      "Icon": "bg/row1_icon",
+      "Tooltip": "Stream Deck+ dial only. Covers one of the 4 board rows (7 columns). Rotate to scrub/drag across the row; press to pick up or drop. Calibrate as 'Row N Left'/'Row N Right'.",
+      "PropertyInspectorPath": "pi/row-dial.html",
+      "Controllers": [ "Encoder" ],
+      "SupportedInMultiActions": false,
+      "States": [ { "Image": "bg/row1_icon" } ],
+      "Encoder": {
+        "layout": "$X1",
+        "Icon": "bg/row1_icon",
+        "TriggerDescription": {
+          "Rotate": "Scrub / drag across the row",
+          "Push": "Pick up / drop here"
         }
       }
     }

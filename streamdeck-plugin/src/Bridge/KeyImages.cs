@@ -47,6 +47,34 @@ namespace TftDeck.Bridge
         /// <summary>True if the named background art exists (so callers can choose it over drawn art).</summary>
         public static bool HasBg(string name) => LoadBg(name) != null;
 
+        // ---- Raw asset data URIs (Stream Deck+ touchscreen feedback) -------------------
+        // Dial touchscreen backgrounds are pushed dynamically via SetFeedbackAsync rather
+        // than drawn, so they're just read once as raw bytes and base64-encoded -- no
+        // GDI+ round-trip needed, the source PNGs are already the right size.
+        private static readonly System.Collections.Generic.Dictionary<string, string> _rawDataUriCache
+            = new System.Collections.Generic.Dictionary<string, string>();
+        private static readonly object _rawLock = new object();
+
+        /// <summary>Read &lt;plugin&gt;\bg\&lt;name&gt;@2x.png as a data: URI, cached. Null if missing.</summary>
+        public static string RawBgDataUri(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            lock (_rawLock)
+            {
+                if (_rawDataUriCache.TryGetValue(name, out var cached)) return cached;
+                string uri = null;
+                try
+                {
+                    var path = Path.Combine(AppContext.BaseDirectory, "bg", name + "@2x.png");
+                    if (File.Exists(path))
+                        uri = "data:image/png;base64," + Convert.ToBase64String(File.ReadAllBytes(path));
+                }
+                catch { uri = null; }
+                _rawDataUriCache[name] = uri;
+                return uri;
+            }
+        }
+
         // ---- Champion art cache --------------------------------------------------------
         // Champion PNGs are large (512px) and immutable on disk. Re-decoding one on EVERY
         // render (e.g. when a key's glow toggles on pick-up) added a visible press lag, so
@@ -332,8 +360,14 @@ namespace TftDeck.Bridge
             if (slot.Equals("Team Planner", StringComparison.OrdinalIgnoreCase)) return "planner";
             if (slot.StartsWith("Tank ", StringComparison.OrdinalIgnoreCase)) return "tank" + slot.Substring(5).Trim();
             if (slot.StartsWith("Carry ", StringComparison.OrdinalIgnoreCase)) return "carry" + slot.Substring(6).Trim();
+            var rowMatch = RowCalibrateRegex.Match(slot);
+            if (rowMatch.Success) return $"row{rowMatch.Groups[1].Value}_icon@2x"; // the 144x144 dial icon variant
             return null;
         }
+
+        private static readonly System.Text.RegularExpressions.Regex RowCalibrateRegex =
+            new System.Text.RegularExpressions.Regex(@"^Row (\d+) (Left|Right)$",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
         private static Color CalAccent(string slot)
         {
@@ -345,6 +379,7 @@ namespace TftDeck.Bridge
                 if (slot.Equals("Team Planner", StringComparison.OrdinalIgnoreCase)) return Color.FromArgb(63, 193, 201); // teal (planner art)
                 if (slot.StartsWith("Tank", StringComparison.OrdinalIgnoreCase)) return TankAccent;   // amber (tank art)
                 if (slot.StartsWith("Carry", StringComparison.OrdinalIgnoreCase)) return CarryAccent; // teal (carry art)
+                if (RowCalibrateRegex.IsMatch(slot)) return RowAccent;                                 // sky blue (row dial art)
             }
             return Color.FromArgb(165, 173, 185);     // grey (anything else)
         }
@@ -353,6 +388,7 @@ namespace TftDeck.Bridge
 
         private static readonly Color TankAccent = Color.FromArgb(242, 170, 74);   // amber
         private static readonly Color CarryAccent = Color.FromArgb(63, 193, 201);  // teal
+        private static readonly Color RowAccent = Color.FromArgb(90, 170, 230);    // sky blue (row dial art)
 
         /// <summary>
         /// A deploy-hex key: a 2x4 mini-board with the target hex lit (front=Tank row

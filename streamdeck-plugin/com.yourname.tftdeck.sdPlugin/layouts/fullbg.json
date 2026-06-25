@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "fullbg",
+  "items": [
+    { "key": "background", "type": "pixmap", "rect": [0, 0, 200, 100] },
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [4, 72, 192, 24],
+      "alignment": "center",
+      "font": { "size": 14, "weight": 700 }
+    }
+  ]
+}

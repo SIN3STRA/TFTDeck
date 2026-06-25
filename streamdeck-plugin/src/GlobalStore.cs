@@ -398,15 +398,32 @@ namespace TftDeck
             return new JObject { ["xPct"] = Math.Round(xp, 6), ["yPct"] = Math.Round(yp, 6) };
         }
 
+        /// <summary>TFT's board is 4 rows x 7 columns of hexes per side (since Set 2) --
+        /// stable, real game geometry, not something we need to calibrate per-user.</summary>
+        public const int RowColumns = 7;
+
+        private static readonly System.Text.RegularExpressions.Regex RowColRegex =
+            new System.Text.RegularExpressions.Regex(@"^Row (\d+) Col (\d+)$",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
         /// <summary>
         /// Look up a calibrated point, converted to pixels on THIS screen. The user's own
         /// calibration wins; if they haven't calibrated this slot for this set, fall back
         /// to the SHIPPED defaults so the plugin is usable out of the box. Null if neither
-        /// has it.
+        /// has it. Also understands the synthetic "Row N Col C" address a row dial uses
+        /// (see GetRowColumnCoord) so it can be passed around as an ordinary slot name
+        /// everywhere a calibrated slot already is (Deploy.SelectedSlotName, PlaceAsync,
+        /// the bench/hex actions) without those callers needing to know it's interpolated.
         /// </summary>
         public static (int x, int y)? GetCoord(string set, string slot)
         {
             set = Norm(set); slot = Norm(slot);
+            if (!string.IsNullOrEmpty(slot))
+            {
+                var m = RowColRegex.Match(slot);
+                if (m.Success)
+                    return GetRowColumnCoord(set, int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value), RowColumns);
+            }
             lock (_lock)
             {
                 if (string.IsNullOrEmpty(set) || string.IsNullOrEmpty(slot)) return null;
@@ -415,6 +432,24 @@ namespace TftDeck
             }
             // Fall back to the bundled defaults for this resolution.
             return Defaults.Get(set, slot);
+        }
+
+        /// <summary>
+        /// A board hex addressed by row (1..4, calibrated as "Row N Left" / "Row N Right")
+        /// and column (1..totalColumns), interpolated evenly between those two endpoints --
+        /// TFT's hex spacing within a row is uniform, so two calibrated points are enough
+        /// to derive the other 5. Column 1 = the Left point, totalColumns = the Right point.
+        /// </summary>
+        public static (int x, int y)? GetRowColumnCoord(string set, int row, int column, int totalColumns)
+        {
+            var left = GetCoord(set, $"Row {row} Left");
+            var right = GetCoord(set, $"Row {row} Right");
+            if (!left.HasValue || !right.HasValue) return null;
+            if (totalColumns <= 1) return left;
+            double t = (double)(System.Math.Clamp(column, 1, totalColumns) - 1) / (totalColumns - 1);
+            int x = (int)System.Math.Round(left.Value.x + (right.Value.x - left.Value.x) * t);
+            int y = (int)System.Math.Round(left.Value.y + (right.Value.y - left.Value.y) * t);
+            return (x, y);
         }
 
         /// <summary>The user's OWN calibrated point (no defaults fallback), converted to
